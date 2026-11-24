@@ -1,0 +1,72 @@
+{
+  "version": "2.1.0",
+  "verifiedAt": "2026-11-20T05:55:00+08:00",
+  "engine": "pg",
+  "driver": "pglite",
+  "cleanInitialState": {
+    "assets": 2000,
+    "locations": 90,
+    "employees": 220,
+    "inventoryTasks": 0,
+    "diffOrders": 0,
+    "adAccounts": 0,
+    "adChangeEvents": 0,
+    "configChangeLogs": 0
+  },
+  "engineering": {
+    "tables": 86,
+    "views": 21,
+    "readLogPartitions": 48,
+    "rbacRoles": 7,
+    "rbacUsers": 7,
+    "scheduledJobs": 8,
+    "openapiPaths": 55,
+    "pdaQty": 2,
+    "devices": 4,
+    "metrics": 12,
+    "reports": 12,
+    "i2Gate": "READY_FOR_HARDWARE"
+  },
+  "v05": {
+    "status": "IMPLEMENTED",
+    "adSyncMode": "NOTIFY",
+    "adTransport": "MOCK",
+    "adModes": ["NOTIFY", "WEBHOOK", "DELTA_POLL", "FULL_ONLY"],
+    "configItems": 34,
+    "configGroups": 8,
+    "writableConfigItems": 28,
+    "superAdmin": "admin / 超级管理员 / LOCAL_BOOTSTRAP / protected / 首登强制改密",
+    "writebackToAd": false,
+    "passwordSync": false,
+    "boundary": "AD 只写账号列（app_user / ad_account）；HR 只写组织列（employee_ref）",
+    "accessControlEndpoints": 0
+  },
+  "verification": {
+    "selftest": "22/22",
+    "npmTest": "57/57",
+    "openapiCheck": "55 paths / bearerAuth / 0 problems",
+    "restSmoke": "19/19",
+    "syntaxCheck": "all JS files OK",
+    "singleFilePreview": "298237 bytes",
+    "newTests": "engineering/tests/ad.test.js (UC-45 ~ UC-54)"
+  },
+  "regression": {
+    "login": 200,
+    "nonAdhesiveMount": 422,
+    "guardedFieldPut": 403,
+    "noToken": 401,
+    "configWriteByITManager": 403,
+    "immutableConfigItem": 422,
+    "webhookTampered": 401,
+    "adEventIdempotent": true,
+    "financialApprovalSecondClick": 409
+  },
+  "boundaries": [
+    "未做真实 RFID SDK 与 PDA App",
+    "未做真实 HR / ITSM / AD 域控系统联调（适配器与契约已就绪）",
+    "未安装 ldapts，生产需 npm i ldapts 并配置 LDAPS/636 + 只读绑定账号",
+    "未实现域侧 Webhook 变更采集器本体（仅验证接收端契约与 HMAC）",
+    "未在真实 PostgreSQL 服务器 / TLS / WAL 上部署",
+    "门禁无任何接口、表字段或定时任务"
+  ]
+}

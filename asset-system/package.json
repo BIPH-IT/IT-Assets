@@ -1,0 +1,24 @@
+{
+  "name": "asset-management-system",
+  "version": "2.1.0",
+  "private": true,
+  "description": "IT 资产管理系统 · 工程化后端（I1–I4 + v0.5 AD 域控实时同步 / 默认超级管理员）。原型模式零依赖；生产模式需要本文件声明的依赖（真实 LDAP 另需 npm i ldapts）。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:pg": "node server.js --engine=pg --reset",
+    "test": "node --test engineering/tests/*.test.js",
+    "test:uc": "node --test engineering/tests/uc.test.js",
+    "test:eng": "node --test engineering/tests/eng.test.js",
+    "selftest": "node server.js --selftest",
+    "scheduler:once": "node engineering/src/scheduler.js --once",
+    "etl": "node engineering/src/etl.js",
+    "openapi:check": "node engineering/scripts/check-openapi.js",
+    "preview": "node engineering/scripts/build-preview.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "pg": "^8.23.1"
+  }
+}

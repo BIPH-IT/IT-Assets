@@ -1,0 +1,911 @@
+# 资产管理系统 · 场地树（YAML v1.0）
+# 现有房间编号直接复用为 room_code；导入以 location_id 为锚，层级结构不允许调整
+# 不要手写 location_path，服务端按父链重算；命名沿用既有房间编号规范
+schemaVersion: "1.0"
+format: "LOCATION_TREE"
+levels: 5
+codeSource: "EXISTING_ROOM_CODE"
+roomCodeReusable: true
+namingRule: "沿用现有房间编号与既有命名规范，不重新编码"
+generatedAt: "2026-11-19T09:18:48.227Z"
+locations:
+  - location_id: 1001
+    parent_id: null
+    level: 1
+    name: "主校区"
+    room_code: null
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1002
+    parent_id: 1001
+    level: 2
+    name: "IT 办公室"
+    room_code: null
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1003
+    parent_id: 1002
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1004
+    parent_id: 1003
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1005
+    parent_id: 1003
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1006
+    parent_id: 1003
+    level: 4
+    name: "01103室"
+    room_code: "01103"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1007
+    parent_id: 1002
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1008
+    parent_id: 1007
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1009
+    parent_id: 1007
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1010
+    parent_id: 1007
+    level: 4
+    name: "01203室"
+    room_code: "01203"
+    site_key: "IT_OFFICE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1011
+    parent_id: 1001
+    level: 2
+    name: "仓库"
+    room_code: null
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1012
+    parent_id: 1011
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1013
+    parent_id: 1012
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1014
+    parent_id: 1012
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1015
+    parent_id: 1011
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1016
+    parent_id: 1015
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1017
+    parent_id: 1015
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "WAREHOUSE"
+    site_type: "CONTROLLED"
+    responsible_model: "ASSET_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1018
+    parent_id: 1001
+    level: 2
+    name: "普通教室-1栋"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1019
+    parent_id: 1018
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1020
+    parent_id: 1019
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1021
+    parent_id: 1019
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1022
+    parent_id: 1018
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1023
+    parent_id: 1022
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1024
+    parent_id: 1022
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1025
+    parent_id: 1001
+    level: 2
+    name: "普通教室-2栋"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1026
+    parent_id: 1025
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1027
+    parent_id: 1026
+    level: 4
+    name: "02101室"
+    room_code: "02101"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1028
+    parent_id: 1026
+    level: 4
+    name: "02102室"
+    room_code: "02102"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1029
+    parent_id: 1025
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1030
+    parent_id: 1029
+    level: 4
+    name: "02201室"
+    room_code: "02201"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1031
+    parent_id: 1029
+    level: 4
+    name: "02202室"
+    room_code: "02202"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1032
+    parent_id: 1001
+    level: 2
+    name: "普通教室-3栋"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1033
+    parent_id: 1032
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1034
+    parent_id: 1033
+    level: 4
+    name: "03101室"
+    room_code: "03101"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1035
+    parent_id: 1033
+    level: 4
+    name: "03102室"
+    room_code: "03102"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1036
+    parent_id: 1032
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1037
+    parent_id: 1036
+    level: 4
+    name: "03201室"
+    room_code: "03201"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1038
+    parent_id: 1036
+    level: 4
+    name: "03202室"
+    room_code: "03202"
+    site_key: "CLASSROOM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1039
+    parent_id: 1001
+    level: 2
+    name: "老师工位-1栋"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1040
+    parent_id: 1039
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1041
+    parent_id: 1040
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1042
+    parent_id: 1040
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1043
+    parent_id: 1040
+    level: 4
+    name: "01103室"
+    room_code: "01103"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1044
+    parent_id: 1039
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1045
+    parent_id: 1044
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1046
+    parent_id: 1044
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1047
+    parent_id: 1044
+    level: 4
+    name: "01203室"
+    room_code: "01203"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1048
+    parent_id: 1001
+    level: 2
+    name: "老师工位-2栋"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1049
+    parent_id: 1048
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1050
+    parent_id: 1049
+    level: 4
+    name: "02101室"
+    room_code: "02101"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1051
+    parent_id: 1049
+    level: 4
+    name: "02102室"
+    room_code: "02102"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1052
+    parent_id: 1049
+    level: 4
+    name: "02103室"
+    room_code: "02103"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1053
+    parent_id: 1048
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1054
+    parent_id: 1053
+    level: 4
+    name: "02201室"
+    room_code: "02201"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1055
+    parent_id: 1053
+    level: 4
+    name: "02202室"
+    room_code: "02202"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1056
+    parent_id: 1053
+    level: 4
+    name: "02203室"
+    room_code: "02203"
+    site_key: "TEACHER_DESK"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1057
+    parent_id: 1001
+    level: 2
+    name: "宿舍-1栋"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1058
+    parent_id: 1057
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1059
+    parent_id: 1058
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1060
+    parent_id: 1058
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1061
+    parent_id: 1058
+    level: 4
+    name: "01103室"
+    room_code: "01103"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1062
+    parent_id: 1057
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1063
+    parent_id: 1062
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1064
+    parent_id: 1062
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1065
+    parent_id: 1062
+    level: 4
+    name: "01203室"
+    room_code: "01203"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1066
+    parent_id: 1001
+    level: 2
+    name: "宿舍-2栋"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1067
+    parent_id: 1066
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1068
+    parent_id: 1067
+    level: 4
+    name: "02101室"
+    room_code: "02101"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1069
+    parent_id: 1067
+    level: 4
+    name: "02102室"
+    room_code: "02102"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1070
+    parent_id: 1067
+    level: 4
+    name: "02103室"
+    room_code: "02103"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1071
+    parent_id: 1066
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1072
+    parent_id: 1071
+    level: 4
+    name: "02201室"
+    room_code: "02201"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1073
+    parent_id: 1071
+    level: 4
+    name: "02202室"
+    room_code: "02202"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1074
+    parent_id: 1071
+    level: 4
+    name: "02203室"
+    room_code: "02203"
+    site_key: "DORM"
+    site_type: "PERSONAL"
+    responsible_model: "USER"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1075
+    parent_id: 1001
+    level: 2
+    name: "阶梯教室"
+    room_code: null
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1076
+    parent_id: 1075
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1077
+    parent_id: 1076
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1078
+    parent_id: 1076
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1079
+    parent_id: 1076
+    level: 4
+    name: "01103室"
+    room_code: "01103"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1080
+    parent_id: 1075
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1081
+    parent_id: 1080
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1082
+    parent_id: 1080
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1083
+    parent_id: 1080
+    level: 4
+    name: "01203室"
+    room_code: "01203"
+    site_key: "LECTURE_HALL"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1084
+    parent_id: 1001
+    level: 2
+    name: "体育馆"
+    room_code: null
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1085
+    parent_id: 1084
+    level: 3
+    name: "1F"
+    room_code: null
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1086
+    parent_id: 1085
+    level: 4
+    name: "01101室"
+    room_code: "01101"
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1087
+    parent_id: 1085
+    level: 4
+    name: "01102室"
+    room_code: "01102"
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1088
+    parent_id: 1084
+    level: 3
+    name: "2F"
+    room_code: null
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1089
+    parent_id: 1088
+    level: 4
+    name: "01201室"
+    room_code: "01201"
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"
+  - location_id: 1090
+    parent_id: 1088
+    level: 4
+    name: "01202室"
+    room_code: "01202"
+    site_key: "GYM"
+    site_type: "PUBLIC"
+    responsible_model: "SITE_ADMIN"
+    custodian_id: "EMP0001"
+    custodian_source: "DEFAULT_IT"

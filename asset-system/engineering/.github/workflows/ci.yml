@@ -1,0 +1,35 @@
+name: asset-system CI
+on:
+  push:
+    paths: ['asset-system/**']
+  pull_request:
+    paths: ['asset-system/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: asset-system
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: asset-system/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: 领域层 22 条验收用例（含 v0.5 AD / 超管）
+        run: node server.js --selftest
+      - name: 工程化自动化测试（SQL 事务 / RBAC / PDA / AD 域控 / 指标视图 / 门禁）
+        run: npm test
+      - name: PostgreSQL DDL 真实执行（PGlite）
+        run: node engineering/src/store.js --init
+      - name: 调度器一次性执行
+        run: node engineering/src/scheduler.js --once
+      - name: OpenAPI 契约检查（55 路径 / 门禁零接口）
+        run: npm run openapi:check
+      - name: 单文件预览构建（自包含 HTML）
+        run: npm run preview
+      - name: 迁移五阶段 Go/No-Go（只出报告，不写库）
+        run: node engineering/src/etl.js

@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: asset-db
+    environment:
+      POSTGRES_DB: assetdb
+      POSTGRES_USER: asset_app
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-CHANGE_ME_ON_DEPLOY}
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/views.sql:/docker-entrypoint-initdb.d/02_views.sql:ro
+      - ./db/grants.sql:/docker-entrypoint-initdb.d/03_grants.sql:ro
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_app -d assetdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ..
+      dockerfile: engineering/Dockerfile
+    container_name: asset-app
+    environment:
+      ENGINE: pg
+      DATABASE_URL: postgres://asset_app:${PG_PASSWORD:-CHANGE_ME_ON_DEPLOY}@db:5432/assetdb
+      AUTH_SECRET: ${AUTH_SECRET:?必须在 .env 设置 AUTH_SECRET}
+      AUTH_STRICT: "1"
+      HR_API_URL: ${HR_API_URL:-}
+      HR_MIDDLE_TABLE: ${HR_MIDDLE_TABLE:-hr_emp_sync}
+      PORT: "8765"
+      TZ: Asia/Shanghai
+    depends_on:
+      db: { condition: service_healthy }
+    volumes:
+      - ./reports:/app/engineering/reports
+      - ./data/photos:/app/engineering/data/photos
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: asset-nginx
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on: [app]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

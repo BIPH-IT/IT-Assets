@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产管理系统 · RFID 资产台账与账实闭环</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <div class="brand-title">资产管理系统</div>
+        <div class="brand-sub">IT 设备 · RFID 双模标签 · 账实闭环</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="modeBadge" class="badge badge-muted">检测中…</span>
+      <span id="authBadge" class="badge badge-muted">原型引擎</span>
+      <label class="role-label">当前角色</label>
+      <select id="roleSelect" class="select">
+        <option>超级管理员</option>
+        <option>资产管理员</option>
+        <option>盘点员</option>
+        <option>场地管理员</option>
+        <option>财务审批人</option>
+        <option>IT 主管</option>
+        <option>使用人</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" data-action="reset">重置数据</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="sidebar">
+      <div class="nav-group-title">工作台</div>
+      <a class="nav-item active" data-view="dashboard"><span class="nav-ico">◫</span>概览</a>
+      <a class="nav-item" data-view="assets"><span class="nav-ico">▦</span>资产台账</a>
+      <a class="nav-item" data-view="docs"><span class="nav-ico">⇄</span>单据中心</a>
+      <div class="nav-group-title">RFID 与盘点</div>
+      <a class="nav-item" data-view="tags"><span class="nav-ico">⌗</span>标签管理</a>
+      <a class="nav-item" data-view="inventory"><span class="nav-ico">◎</span>盘点作业</a>
+      <a class="nav-item" data-view="diffs"><span class="nav-ico">⚖</span>差异审批</a>
+      <div class="nav-group-title">实施配置</div>
+      <a class="nav-item" data-view="identity"><span class="nav-ico">◈</span>身份与默认配置</a>
+      <a class="nav-item" data-view="settings"><span class="nav-ico">⚙</span>系统配置</a>
+      <a class="nav-item" data-view="migration"><span class="nav-ico">⇩</span>存量台账迁移</a>
+      <a class="nav-item" data-view="tree"><span class="nav-ico">⌸</span>场地树 YAML</a>
+      <div class="nav-group-title">度量与集成</div>
+      <a class="nav-item" data-view="metrics"><span class="nav-ico">▤</span>指标看板</a>
+      <a class="nav-item" data-view="integration"><span class="nav-ico">⇅</span>接口与自检</a>
+      <div class="sidebar-foot">
+        <div class="foot-line">2000 台 IT 设备</div>
+        <div class="foot-line">UHF 抗金属 · 年度离线全盘</div>
+        <div class="foot-line foot-accent">AD 域控实时同步 · 超管可配</div>
+        <div class="foot-line foot-accent">门禁不对接</div>
+      </div>
+    </nav>
+    <main class="main" id="main"><div class="loading">正在初始化…</div></main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="modalMask" style="display:none">
+  <div class="modal">
+    <div class="modal-head"><span id="modalTitle">详情</span><button class="btn btn-ghost btn-sm" data-action="closeModal">关闭</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="./core.js"></script>
+<script src="./api.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
