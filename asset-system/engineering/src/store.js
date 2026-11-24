@@ -33,7 +33,10 @@ async function createDriver(opts) {
   const url = opts.url || process.env.DATABASE_URL;
   if (url) {
     const { Pool } = require('pg');
-    const pool = new Pool({ connectionString: url, max: 4 });
+    // 关键：把 search_path 放进连接启动参数。pg.Pool 每次 query 可能取到不同连接，
+    // 仅靠 acquire() 里的 SET 无法覆盖 exec()/未 acquire 的 query()。
+    // 缺了它，真实 PG 下 TRUNCATE "location" 会去 public 找表 → relation does not exist。
+    const pool = new Pool({ connectionString: url, max: 4, options: '-c search_path=asset,public' });
     let client = null;
     const q = async (sql, params) => {
       const c = client || pool;
@@ -42,7 +45,9 @@ async function createDriver(opts) {
     };
     return {
       kind: 'pg',
-      exec: async (sql) => { await pool.query(sql); },
+      // 必须复用 acquire() 拿到的 client：BEGIN / TRUNCATE / COMMIT 要在同一连接同一事务，
+      // 且继承 acquire() 设置的 app.service 与 search_path。
+      exec: async (sql) => { const c = client || pool; await c.query(sql); },
       query: q,
       acquire: async () => { client = await pool.connect(); await client.query('SET search_path TO asset, public'); },
       release: async () => { if (client) { client.release(); client = null; } },

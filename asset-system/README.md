@@ -30,7 +30,7 @@ node server.js --engine=pg --reset
 node server.js                   # 沿用 data/db.json 已有数据
 node server.js --port 9000      # 换端口
 node server.js --selftest       # 命令行跑 22 条验收用例，不启动服务
-npm test                        # 57 条自动化测试（领域 UC + 工程化 UC + REST 端到端）
+npm test                        # 59 条自动化测试（领域 UC + 工程化 UC + REST 端到端 + pg 驱动回归）
 node engineering/src/store.js --init   # 独立执行 PG DDL，验证 82 表 / 19 视图 / 48 分区
 node engineering/src/etl.js --apply    # 迁移五阶段 Go/No-Go（独立内存库）
 npm run openapi:check           # 契约检查（41 路径，门禁 0）
@@ -59,7 +59,7 @@ asset-system/
 ├── engineering/              # I1–I4 工程层（详见 engineering/README.md）
 │   ├── db/                   # schema.sql / views.sql / grants.sql / pda_offline.sql
 │   ├── src/                  # store / tablemap / auth / rbac / ops / scheduler / etl / report / adapters
-│   ├── tests/                # uc.test.js / eng.test.js / e2e.test.js / ad.test.js（57 条）
+│   ├── tests/                # uc.test.js / eng.test.js / e2e.test.js / ad.test.js / pgdriver.test.js（59 条）
 │   ├── openapi.yaml / docker-compose.yml / Dockerfile / nginx.conf / .env.example
 │   ├── scripts/              # backup / restore / cutover / check-openapi
 │   └── reports/              # 测试日志、CSV 导出、验证结果
@@ -188,7 +188,7 @@ node server.js --engine=pg --reset      # PG 引擎 + RBAC
 
 AD 只写账号列、HR 只写组织列；绝不回写 AD、不同步 AD 密码（AD 账号 `password_hash=AD_BIND_ONLY$`，走 LDAP Bind）；删除/禁用仅软停用本地账号。真实 LDAP 需 `npm i ldapts`，本地用 `MOCK` 影子目录做端到端验证（连接探测会明确标注 `mock=true`）。
 
-验证：`npm test` 57/57、`node server.js --selftest` 22/22、`npm run openapi:check` 55 路径、`npm run preview` 重生成单文件预览、`node engineering/scripts/smoke-v05.js` 19/19 REST 冒烟。
+验证：`npm test` 59/59、`node server.js --selftest` 22/22、`npm run openapi:check` 55 路径、`npm run preview` 重生成单文件预览、`node engineering/scripts/smoke-v05.js` 19/19 REST 冒烟。
 
 ---
 

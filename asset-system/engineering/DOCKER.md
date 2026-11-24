@@ -102,6 +102,7 @@ HR 双模式用 `HR_API_URL` / `HR_API_TOKEN` 或 `HR_MIDDLE_TABLE` 二选一；
 
 | 现象 | 处理 |
 |---|---|
+| 启动报 `relation "location" does not exist` | 已修复（pg 驱动 `exec` 未复用 acquire 连接 + Pool 缺 search_path 启动参数）。拉到最新代码后需 `./scripts/docker.sh dev\|prod` 重建 app 镜像；若旧卷结构不完整，演示环境可 `clean` 重建，生产请用迁移脚本补齐而非清库 |
 | Nginx 502 | 查 `./scripts/docker.sh logs app`；确认 app 健康检查为 healthy、`HOST=0.0.0.0` 已注入 |
 | `AUTH_SECRET` / `PG_PASSWORD` 未设置 | 脚本已自动生成开发 `.env`；生产请改用 `.env.docker.example` 并替换占位 |
 | 登录 401 / 演示口令失效 | 生产 `AUTH_STRICT=1` 下引导与演示口令被禁用，首登须改密；AD 账号走 LDAP Bind |
@@ -113,4 +114,4 @@ HR 双模式用 `HR_API_URL` / `HR_API_TOKEN` 或 `HR_MIDDLE_TABLE` 二选一；
 
 未做真实 RFID SDK / PDA App、HR/ITSM 真实联调、真实 AD 域控 LDAPS 长连接、CA 证书部署与 WAL 归档。接口、契约与适配器已就绪，待真实环境接入。
 
-本轮在**无 Docker 引擎的开发机**上完成：shell 语法检查、Compose 结构解析、Nginx 指令位置校验、Node 语法检查、57 条测试与 22 条领域自检、`HOST=0.0.0.0` 实测监听与健康探测。**真实镜像构建与容器编排需在装有 Docker 的机器上执行** `./scripts/docker.sh dev` 验证。
+本轮在**无 Docker 引擎的开发机**上完成：shell 语法检查、Compose 结构解析、Nginx 指令位置校验、Node 语法检查、59 条测试与 22 条领域自检、`HOST=0.0.0.0` 实测监听与健康探测。**真实镜像构建与容器编排需在装有 Docker 的机器上执行** `./scripts/docker.sh dev` 验证。

@@ -42,7 +42,7 @@ engineering/
 ```bash
 npm install
 node server.js --engine=pg --reset       # 启动工程化服务
-npm test                                # 57 条自动化测试
+npm test                                # 59 条自动化测试
 node server.js --selftest               # 22 条领域验收用例
 node engineering/src/store.js --init     # 独立执行 DDL + 种子写入
 node engineering/src/scheduler.js --once
@@ -135,4 +135,4 @@ npm run openapi:check
 
 详见 `DOCKER.md`。`./scripts/docker.sh dev` 起 HTTP 开发栈（8080），`./scripts/docker.sh prod` 起 TLS 生产栈（80/443，强校验口令与证书）。配套：两阶段 `Dockerfile`（非 root + HEALTHCHECK）、根 `.dockerignore`、`nginx-http.conf`、`db/00_roles.sh`（角色密码由环境变量注入）、`scripts/gen-certs.sh`。
 
-本机无 Docker 引擎，已完成 shell/YAML/Nginx 指令位置静态校验、57/57 测试、22/22 自检与 `HOST=0.0.0.0` 实测；真实镜像构建需在带 Docker 的机器上执行。
+本机无 Docker 引擎，已完成 shell/YAML/Nginx 指令位置静态校验、59/59 测试、22/22 自检与 `HOST=0.0.0.0` 实测；真实镜像构建需在带 Docker 的机器上执行。
