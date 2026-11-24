@@ -23,6 +23,8 @@ const DB_PATH = path.join(DATA_DIR, 'db.json');
 const argv = process.argv.slice(2);
 const portArg = argv.indexOf('--port');
 const PORT = Number(portArg >= 0 ? argv[portArg + 1] : (process.env.PORT || 8765));
+// 本机默认只绑回环地址；容器内必须显式设 HOST=0.0.0.0，否则 Nginx 无法跨容器访问
+const HOST = process.env.HOST || '127.0.0.1';
 const ENGINE = (argv.indexOf('--engine=pg') >= 0 || process.env.ENGINE === 'pg') ? 'pg' : 'json';
 const RESET = argv.indexOf('--reset') >= 0;
 
@@ -224,9 +226,9 @@ function send(res, status, data, cors) {
 }
 
 initEngine().then(() => {
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log('资产管理系统 v2.0 已启动： http://127.0.0.1:' + PORT + '  [engine=' + ENGINE + ']');
-    console.log('健康检查： http://127.0.0.1:' + PORT + '/api/health');
+  server.listen(PORT, HOST, () => {
+    console.log('资产管理系统 v2.1 已启动： http://' + HOST + ':' + PORT + '  [engine=' + ENGINE + ']');
+    console.log('健康检查： http://' + HOST + ':' + PORT + '/api/health');
     if (ENGINE === 'pg') {
       console.log('登录： POST /api/auth/login  {emp_id:"EMP0001", password:"Asset@2026"}');
       console.log('超管： POST /api/auth/login  {emp_id:"admin", password:"Admin@2026"} → 首登需 POST /api/auth/change-password');

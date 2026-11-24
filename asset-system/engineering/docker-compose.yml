@@ -1,3 +1,11 @@
+# =============================================================================
+# 资产管理系统 · Docker Compose
+# 快速开始：./scripts/docker.sh dev       （HTTP，无需证书，宿主机 8080）
+# 生产部署：./scripts/docker.sh prod      （TLS 80/443，需 certs/ 证书）
+# 详细说明见 engineering/DOCKER.md
+# =============================================================================
+name: asset-management
+
 services:
   db:
     image: postgres:16-alpine
@@ -5,10 +13,13 @@ services:
     environment:
       POSTGRES_DB: assetdb
       POSTGRES_USER: asset_app
-      POSTGRES_PASSWORD: ${PG_PASSWORD:-CHANGE_ME_ON_DEPLOY}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?必须在 .env 设置 PG_PASSWORD}
+      PG_READER_PASSWORD: ${PG_READER_PASSWORD:?必须在 .env 设置 PG_READER_PASSWORD}
       TZ: Asia/Shanghai
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # 初始化脚本按文件名字典序执行；00 必须最先创建只读角色
+      - ./db/00_roles.sh:/docker-entrypoint-initdb.d/00_roles.sh:ro
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ./db/views.sql:/docker-entrypoint-initdb.d/02_views.sql:ro
       - ./db/grants.sql:/docker-entrypoint-initdb.d/03_grants.sql:ro
@@ -18,39 +29,74 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 20s
     restart: unless-stopped
 
   app:
     build:
       context: ..
       dockerfile: engineering/Dockerfile
+      args:
+        INSTALL_LDAP: ${INSTALL_LDAP:-0}
     container_name: asset-app
     environment:
       ENGINE: pg
-      DATABASE_URL: postgres://asset_app:${PG_PASSWORD:-CHANGE_ME_ON_DEPLOY}@db:5432/assetdb
-      AUTH_SECRET: ${AUTH_SECRET:?必须在 .env 设置 AUTH_SECRET}
-      AUTH_STRICT: "1"
-      HR_API_URL: ${HR_API_URL:-}
-      HR_MIDDLE_TABLE: ${HR_MIDDLE_TABLE:-hr_emp_sync}
+      # 容器内必须监听 0.0.0.0，否则 Nginx 跨容器访问不到（本机默认仍是 127.0.0.1）
+      HOST: 0.0.0.0
       PORT: "8765"
+      DATABASE_URL: postgres://asset_app:${PG_PASSWORD:?必须在 .env 设置 PG_PASSWORD}@db:5432/assetdb
+      AUTH_SECRET: ${AUTH_SECRET:?必须在 .env 设置 AUTH_SECRET}
+      AUTH_STRICT: ${AUTH_STRICT:-1}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Asset@2026}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:?必须在 .env 设置 SUPER_ADMIN_PASSWORD}
+      AD_SECRET_KEY: ${AD_SECRET_KEY:?必须在 .env 设置 AD_SECRET_KEY}
+      AD_SYNC_MODE: ${AD_SYNC_MODE:-NOTIFY}
+      AD_MOCK_BIND: ${AD_MOCK_BIND:-0}
+      AD_MOCK_PASSWORD: ${AD_MOCK_PASSWORD:-Ad@2026}
+      HR_API_URL: ${HR_API_URL:-}
+      HR_API_TOKEN: ${HR_API_TOKEN:-}
+      HR_MIDDLE_TABLE: ${HR_MIDDLE_TABLE:-hr_emp_sync}
+      PDA_QTY: "2"
       TZ: Asia/Shanghai
     depends_on:
       db: { condition: service_healthy }
     volumes:
       - ./reports:/app/engineering/reports
       - ./data/photos:/app/engineering/data/photos
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8765/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     restart: unless-stopped
 
-  nginx:
+  # 开发 / 内网模式：仅 HTTP，宿主机端口由 HTTP_PORT 指定（默认 8080）
+  nginx-dev:
+    profiles: [dev]
     image: nginx:1.27-alpine
-    container_name: asset-nginx
+    container_name: asset-nginx-dev
     ports:
-      - "443:443"
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./nginx-http.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app: { condition: service_healthy }
+    restart: unless-stopped
+
+  # 生产模式：TLS 80/443，需要 certs/fullchain.pem 与 certs/privkey.pem
+  nginx-prod:
+    profiles: [prod]
+    image: nginx:1.27-alpine
+    container_name: asset-nginx-prod
+    ports:
       - "80:80"
+      - "443:443"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ./certs:/etc/nginx/certs:ro
-    depends_on: [app]
+    depends_on:
+      app: { condition: service_healthy }
     restart: unless-stopped
 
 volumes:

@@ -189,3 +189,17 @@ node server.js --engine=pg --reset      # PG 引擎 + RBAC
 AD 只写账号列、HR 只写组织列；绝不回写 AD、不同步 AD 密码（AD 账号 `password_hash=AD_BIND_ONLY$`，走 LDAP Bind）；删除/禁用仅软停用本地账号。真实 LDAP 需 `npm i ldapts`，本地用 `MOCK` 影子目录做端到端验证（连接探测会明确标注 `mock=true`）。
 
 验证：`npm test` 57/57、`node server.js --selftest` 22/22、`npm run openapi:check` 55 路径、`npm run preview` 重生成单文件预览、`node engineering/scripts/smoke-v05.js` 19/19 REST 冒烟。
+
+---
+
+## 7. Docker 容器化部署（2026-11-24）
+
+一键脚本与完整说明见 `engineering/DOCKER.md`。最小启动：
+
+```bash
+cd engineering
+./scripts/docker.sh dev        # HTTP，宿主机 8080，无需证书
+./scripts/docker.sh health
+```
+
+生产用 `./scripts/docker.sh prod`（TLS 80/443，启动前强制校验口令与证书）。镜像采用两阶段构建、非 root 运行、自带健康检查；`../.dockerignore` 将依赖、PGlite 缓存与运行时数据挡在镜像外。本轮修复了服务只监听回环地址、Nginx 限流指令位置非法、`COPY data` 指向被忽略目录、无证书时 443 无法启动等容器化硬伤。

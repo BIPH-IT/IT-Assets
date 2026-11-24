@@ -12,6 +12,8 @@ asset-system/engineering/reports/*.log
 .env
 .env.*
 !.env.example
+!.env.dev.example
+!.env.docker.example
 *.pem
 *.key
 *.p12

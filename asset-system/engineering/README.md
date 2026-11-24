@@ -128,3 +128,11 @@ npm run openapi:check
 - `ad_change_event` / `ad_sync_log` / `config_change_log` 只追加（应用层 `appendOnly` + DB 触发器）；`config_change_log` 密钥脱敏。
 - 超管只是配置域全权：不可变配置项与五受控字段仍由领域层拒绝。
 - 门禁仍为零接口；`openapi.yaml` 与 `/api/integrations/access-control` 双重校验。
+
+---
+
+## 9. Docker 一键构建（2026-11-24）
+
+详见 `DOCKER.md`。`./scripts/docker.sh dev` 起 HTTP 开发栈（8080），`./scripts/docker.sh prod` 起 TLS 生产栈（80/443，强校验口令与证书）。配套：两阶段 `Dockerfile`（非 root + HEALTHCHECK）、根 `.dockerignore`、`nginx-http.conf`、`db/00_roles.sh`（角色密码由环境变量注入）、`scripts/gen-certs.sh`。
+
+本机无 Docker 引擎，已完成 shell/YAML/Nginx 指令位置静态校验、57/57 测试、22/22 自检与 `HOST=0.0.0.0` 实测；真实镜像构建需在带 Docker 的机器上执行。
