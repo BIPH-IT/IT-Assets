@@ -63,40 +63,14 @@ services:
     volumes:
       - ./reports:/app/engineering/reports
       - ./data/photos:/app/engineering/data/photos
+    ports:
+      - 8765:8765
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8765/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 30s
-    restart: unless-stopped
-
-  # 开发 / 内网模式：仅 HTTP，宿主机端口由 HTTP_PORT 指定（默认 8080）
-  nginx-dev:
-    profiles: [dev]
-    image: nginx:1.27-alpine
-    container_name: asset-nginx-dev
-    ports:
-      - "${HTTP_PORT:-8080}:80"
-    volumes:
-      - ./nginx-http.conf:/etc/nginx/conf.d/default.conf:ro
-    depends_on:
-      app: { condition: service_healthy }
-    restart: unless-stopped
-
-  # 生产模式：TLS 80/443，需要 certs/fullchain.pem 与 certs/privkey.pem
-  nginx-prod:
-    profiles: [prod]
-    image: nginx:1.27-alpine
-    container_name: asset-nginx-prod
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./certs:/etc/nginx/certs:ro
-    depends_on:
-      app: { condition: service_healthy }
     restart: unless-stopped
 
 volumes:
